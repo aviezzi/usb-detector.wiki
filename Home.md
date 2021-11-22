@@ -15,6 +15,6 @@ If the worker is running, then the client will connect to worker's SignalR hub a
 Its purpose is spy windows management system by regularly making WQL (SQL like) queries. When the USB stick is plugged or unplugged it will push to the client through SignalR Hub (on ```http://localhost:5000```).
 
 ### Ecosystem
-When ecosystem is bootstrapped the client is connected to worker SignalR hub, and wait for worker push USB stick is plugged. The below image shows the mechanism.
+When ecosystem is bootstrapped the client is connected to worker SignalR hub, and wait for worker push USB stick is plugged or unplugged. The below image shows the mechanism.
 
 ![Big Picture](https://github.com/aviezzi/usb-detector/blob/main/img/big_picture_cut.gif)
