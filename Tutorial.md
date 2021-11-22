@@ -402,7 +402,7 @@ Now we need to add the code to push the client in worker projects
    ```
 4. Now we can run the application but first we have to make an observation, if the worker is not running when client start it will throw an ```exception``` and break. To prevent this behaviour we could add a retry policy, let's follow these last steps before run it
 
-### Add retry Policy
+### Add Retry Policy
 1. Install package:
    ```dotnet add package Polly --version 7.2.2```
 2. Rename ```StartHubConnection``` method into ```TryOpenSignalRConnection```
