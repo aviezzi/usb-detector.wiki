@@ -1,4 +1,4 @@
-To reproduce this demo please follow the following instructions:
+To reproduce this demo please follow the following instructions.
 
 ### Create New Worker Project
 To create the project using terminal commands, execute these instructions step by step.
