@@ -3,9 +3,6 @@ This demo project shows how to recognize when an USB stick is plugged into a PC.
 ## Blue-Print
 This solution aims to make WASM Blazor client responsive when an USB stick is plugged into a PC.
 
-## Wiki
-If you are interesting in having more details look at the application visit our [wiki](https://github.com/aviezzi/usb-detector/wiki).
-
 ## Big Picture
 The solution consist of two projects a ```Worker Project``` a WindowsService installed on local PC and a ```Client Project``` a WASM Blazor client that runs on local PC browser.
 
