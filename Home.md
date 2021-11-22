@@ -29,4 +29,4 @@ The application life cycle consists in the following steps:
 9. The user unplug the usb stick by the PC
 10. The web page show usb status to ```UNPLUGGED```
 
-![Big Picture](https://github.com/aviezzi/usb-detector/blob/documentation/img/big_picture.gif)
+![Big Picture](https://github.com/aviezzi/usb-detector/blob/main/img/big_picture.gif)
