@@ -1,4 +1,4 @@
-Refer to [wiki bootstrap]() section to mere details on how bootstrapped the application/ 
+Refer to [wiki bootstrap](https://github.com/aviezzi/usb-detector/wiki/Bootstrap) section to mere details on how bootstrapped the application/ 
 
 ### Run client
 This step shows how start client and what browser application page shows.
