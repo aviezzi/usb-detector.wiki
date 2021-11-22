@@ -23,7 +23,7 @@ To make worker abel to recognize when an USB is present add the following code:
    private const string InsertQuery = @"SELECT * FROM __InstanceCreationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_USBHub'";
    private readonly ManagementEventWatcher _insertWatcher = new(new WqlEventQuery(InsertQuery))
    ```
-6. In the worker constructor we need to register what we want to do when the watcher is fired, but for now we can just log on to console.
+6. In the worker constructor we need to register what we want to do when the watcher is fired, but for now we can just log on to console
 
    ```csharp
    public Worker()
@@ -32,7 +32,7 @@ To make worker abel to recognize when an USB is present add the following code:
    }
    ```
 
-7. Now we need to start and stop the watcher, to do this modify ```StartAsync``` and ```StopAsync``` worker methods, like follow:
+7. Now we need to start and stop the watcher, to do this modify ```StartAsync``` and ```StopAsync``` worker methods
 
    ```csharp
     public Task StartAsync(CancellationToken cancellationToken)
@@ -58,7 +58,8 @@ To make worker abel to recognize when an USB is present add the following code:
     public void Dispose() => _insertWatcher.Dispose();
    ```
 9. Now if we run the worker and try to plug and unplug an USB stick from the PC we should see ```UsbInserted``` message in the console.
-To run worker using terminal, go inside the worker's project folder and type ```dotnet run```.
+
+   To run worker using terminal, go inside the worker's project folder and type ```dotnet run```
 
 ### Add USB Detector
 Now we are going to add the class that manage what happen when an USB is plugged
@@ -110,11 +111,11 @@ Now we are going to add the class that manage what happen when an USB is plugged
    ```charp
    using Detector = UsbDetector.Worker.Detectors.UsbDetector;
    ```
-8. At this point we have finish the activity on ```UsbDetector``` class and we update the worker class to use new code.
+8. At this point we have finish the activity on ```UsbDetector``` class and we update the worker class to use new code
 
 ### Update Worker
 Updating the ```worker``` class to use above service.
-1. First we inject ```IServiceProvider``` inside the worker's constructor in order to retrieve a new instance of the detector every time an event its fired, in fact the worker has a ```singleton``` instance life time, so we have to access the ```ServiceProvider``` directly.
+1. First we inject ```IServiceProvider``` inside the worker's constructor in order to retrieve a new instance of the detector every time an event its fired, in fact the worker has a ```singleton``` instance life time, so we have to access the ```ServiceProvider``` directly
    
    ```csharp
    public Worker(IServiceProvider provider)
@@ -140,7 +141,7 @@ Updating the ```worker``` class to use above service.
        eventsService.OnInserted(sender, args);
    };
    ```
-3. Now if we run the worker and try to plug and unplug the USB stick from the PC we shall see the message ```{SERIAL_NUMBER} USB inserted``` in console.
+3. Now if we run the worker and try to plug and unplug the USB stick from the PC we shall see the message ```{SERIAL_NUMBER} USB inserted``` in console
     
 ### Add SignalR Hub
 Now we need to add a ```SignalR``` hub were the client can connect to the worker. To do this follow the next steps:
@@ -231,7 +232,7 @@ Now we have to add the SignalR client to connect with the SignalR worker hub, le
    
       ...
    ```
-6. Add the following property:
+6. Add the following property
    
    ```csharp
    private bool Connected => _hubConnection?.State == HubConnectionState.Connected;
@@ -284,7 +285,7 @@ Now we have to add the SignalR client to connect with the SignalR worker hub, le
       }
     }
     ```
-9. If now we start the app we received ```CORS``` error, to manage this we have to enable ```CORS``` on worker.
+9. If now we start the app we received ```CORS``` error, to manage this we have to enable ```CORS``` on worker
 
 ### Enable CORS
 Go to ```Program``` class in worker project to add CORS support
@@ -308,7 +309,7 @@ Go to ```Program``` class in worker project to add CORS support
    - ```cd ..```
    - ```cd UsbDetector.Client```
    - ```dotnet run```
-4. The client start and open window browser that show the succeed connection between client and worker. You can also open browser console to see ```connection started``` message.
+4. The client start and open window browser that show the succeed connection between client and worker. You can also open browser console to see ```connection started``` message
 
 ### React to Worker Push
 Now we have to add the piece of code that manages when worker push that the USB stick is inserted.
@@ -317,7 +318,7 @@ Now we have to add the piece of code that manages when worker push that the USB 
    ```csharp
    private string? _serialNumber;
    ```
-2. In ```StartHubConnection``` in ```Index.razor``` page, we added ```_hubConnection.On``` extension method, change the method with the following code:
+2. In ```StartHubConnection``` in ```Index.razor``` page, we added ```_hubConnection.On``` extension method, change the method
    
    ```csharp
    private async Task TryOpenSignalRConnection()
@@ -361,7 +362,7 @@ Now we have to add the piece of code that manages when worker push that the USB 
        </li>
    </ul>
    ```
-4. We wait a little bit before run application.
+4. We wait a little bit before run application
 
 ### Push WASM Client
 Now we need to add the code to push the client in worker projects
@@ -398,8 +399,7 @@ Now we need to add the code to push the client in worker projects
       }
    }
    ```
-4. Now we can run the application but first we have to make an observation, if the worker is not running when client start it will throw an ```exception``` and break.
-To prevent this behaviour we could add a retry policy, let's follow these last steps before run it.
+4. Now we can run the application but first we have to make an observation, if the worker is not running when client start it will throw an ```exception``` and break. To prevent this behaviour we could add a retry policy, let's follow these last steps before run it
 
 ### Add retry Policy
 1. Install package:
@@ -421,6 +421,6 @@ To prevent this behaviour we could add a retry policy, let's follow these last s
       });
    }
    ```
-4. Now we can run the app in any order. Try it by yourself!!. 
+4. Now we can run the app in any order. Try it by yourself!!
 
    For more information about [application boostrap](https://github.com/aviezzi/usb-detector/wiki/Bootstrap) see dedicated section.
