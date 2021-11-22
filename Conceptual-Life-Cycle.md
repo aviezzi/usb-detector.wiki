@@ -13,6 +13,6 @@ The application conceptual life cycle is described by the following steps:
 12. The web page show USB status to ```UNPLUGGED```
 
 ### Conceptual Video
-This video show the above steps applied in a conceptual video
+This video show the above steps, in a diagram life expirence
 
 ![Big Picture](https://github.com/aviezzi/usb-detector/blob/main/img/big_picture.gif)
