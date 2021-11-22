@@ -16,7 +16,7 @@ Its purpose is spy windows management system by regularly making WQL (SQL like) 
 
 The application life cycle consists in the following steps:
 
-## Life Cycle
+## Conceptual Life Cycle
 
 1. User navigate by browser to ```https://host.my```
 2. The web page try to connect to local SignalR hub but it is not preset
