@@ -18,16 +18,20 @@ To make worker abel to recognize when an USB is present add the following code:
 3. implement ```IHostedService``` interface
 4. implement missing interface members ```StartAsync``` and ```StopAsync```, for the moment they can throw ```NotImplementedException```
 5. add watcher that fire when ```InsertQuery``` is satisfied
+
    ``` csharp
    private const string InsertQuery = @"SELECT * FROM __InstanceCreationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_USBHub'";
    private readonly ManagementEventWatcher _insertWatcher = new(new WqlEventQuery(InsertQuery))
 6. In the worker constructor we need to register what we want to do when the watcher is fired, but for now we can just log on to console.
+
    ```csharp
    public Worker()
    {
         _insertWatcher.EventArrived += (sender, args) => Console.WriteLine("UsbInserted");
    }
+
 7. Now we need to start and stop the watcher, to do this modify ```StartAsync``` and ```StopAsync``` worker methods, like follow:
+
    ```csharp
     public Task StartAsync(CancellationToken cancellationToken)
     {
@@ -40,7 +44,9 @@ To make worker abel to recognize when an USB is present add the following code:
         _insertWatcher.Stop();
         return Task.CompletedTask;
     }
+
 8. And finally we need to dispose the watcher when the worker is shutdown, thus implement ```IDisposable``` interface and implement it
+
    ```csharp
    public class Worker : IHostedService, IDisposable
    ```
@@ -55,6 +61,7 @@ To run worker using terminal, go inside the worker's project folder and type ```
 Now we are going to add the class that manage what happen when an USB is plugged
 1. create a folder with name ```Abstract```
 2. inside the folder add ```IUsbDetector``` interface
+
    ```csharp
    public interface IUsbDetector
    {
@@ -62,13 +69,16 @@ Now we are going to add the class that manage what happen when an USB is plugged
    }
 3. create a folder named ```Detectors```
 4. inside the ```Detectors``` folder add a new class named ```UsbDetector``` and that implements ```IUsbDetector```
-   ```csharp
+   
+```csharp
    public class UsbDetector : IUsbDetector
 5. add a ```private``` ```const``` searcher WQL query
-   ```csharp
+   
+```csharp
    private const string SearchQuery = @"SELECT * FROM Win32_DiskDrive WHERE InterfaceType='USB'";
 6. add the following code in ```OnInserted``` method
-   ```csharp
+  
+ ```csharp
    public async Task OnInserted(object sender, EventArrivedEventArgs e)
    {
        using var searcher = new ManagementObjectSearcher(SearchQuery);
@@ -80,7 +90,9 @@ Now we are going to add the class that manage what happen when an USB is plugged
            Console.WriteLine($"{serialNumber} USB inserted");
        }
    }
-7. Now we have to register the above service in Dependency Injection (DI), go to the Program class and add the following line under ```ConfigureServices``` extension method
+7. Now we have to register the above service in Dependency Injection (DI), go to the Program class and add the following line under 
+
+```ConfigureServices``` extension method
    ```csharp
    .ConfigureServices(services =>
    {
@@ -89,7 +101,8 @@ Now we are going to add the class that manage what happen when an USB is plugged
    }
    ```
    Warning: use the following using instruction:
-   ```charp
+   
+```charp
    using Detector = UsbDetector.Worker.Detectors.UsbDetector;
    ```
 8. At this point we have finish the activity on ```UsbDetector``` class and we update the worker class to use new code.
@@ -97,13 +110,15 @@ Now we are going to add the class that manage what happen when an USB is plugged
 ### Update Worker
 Updating the ```worker``` class to use above service.
 1. First we inject ```IServiceProvider``` inside the worker's constructor in order to retrieve a new instance of the detector every time an event its fired, in fact the worker has a ```singleton``` instance life time, so we have to access the ```ServiceProvider``` directly.
-   ```csharp
+   
+```csharp
    public Worker(IServiceProvider provider)
    {
        ...
    ```
 2. Change ```EventArrived``` registration inside worker's constructor from:
-   ```csharp
+  
+ ```csharp
    _insertWatcher.EventArrived += (sender, args) => Console.WriteLine("UsbInserted");
    ```
    to
@@ -123,30 +138,37 @@ Updating the ```worker``` class to use above service.
 ### Add SignalR Hub
 Now we need to add a ```SignalR``` hub were the client can connect to the worker. To do this follow the next steps:
 1. Install package:
-   ```dotnet add package Microsoft.AspNetCore.SignalR --version 1.1.0```
+   
+```dotnet add package Microsoft.AspNetCore.SignalR --version 1.1.0```
 2. Add new interface called ```IUsbHub``` inside ```Abstract``` folder
-   ```csharp
+   
+```csharp
    public interface IUsbHub
    {
        Task Connect(string serialNumber);
    }
    ```
-3. create a folder called ```Hubs``` and inside it create a new class called ```UsbHub```, this class has to inherits from the SignalR abstract class ```Hub<T>```.
-   ```csharp
+3. create a folder called ```Hubs``` and inside it create a new class called ```UsbHub```, this class has to inherits from the SignalR abstract class 
+```Hub<T>```.
+   
+```csharp
    public class UsbHub : Hub<IUsbHub>
    {
    }
    ```
 4. now we have to expose our hub endpoint, but first to proceed we have to change projects ```sdk```, to do this, edit ```project``` worker file and change the following line
-   ```csharp
+  
+ ```csharp
    <Project Sdk="Microsoft.NET.Sdk.Worker">
    ```
    with
+
    ```csharp
    <Project Sdk="Microsoft.NET.Sdk.Web">
    ```
 5. After that we can go to the ```Program``` class and add the endpoint to the app builder
-   ```csharp
+   
+```csharp
    .ConfigureWebHostDefaults(webBuilder => webBuilder.Configure(app =>
    {
        app.UseRouting();
@@ -171,7 +193,8 @@ Now we have to add the SignalR client to connect with the SignalR worker hub, le
    ```dotnet add package Microsoft.AspNetCore.SignalR.Client --version 6.0.0```
 2. Add ```@using Microsoft.AspNetCore.SignalR.Client``` in ```_import.razor``` file 
 3. Add ```@Code``` directive in ```Index.razor``` page and override ```OnInitializedAsync``` method
-   ```csharp
+   
+```csharp
    protected override async Task OnInitializedAsync()
    {
        await StartHubConnection();
@@ -183,14 +206,16 @@ Now we have to add the SignalR client to connect with the SignalR worker hub, le
    }
    ```
 4. Inject ```NavigationManager```
-   ```csharp
+   
+```csharp
    @code 
    {
       @inject NavigationManager _navigationManager
       ...
    ```
 5. Create a nullable directive variable called ```_hubConnection``` of type ```HubConnection```
-   ```csharp 
+   
+```csharp 
    @code
    {
       private HubConnection? _hubConnection;
@@ -198,11 +223,13 @@ Now we have to add the SignalR client to connect with the SignalR worker hub, le
       ...
    ```
 6. add the following property:
-   ```csharp
+   
+```csharp
    private bool Connected => _hubConnection?.State == HubConnectionState.Connected;
    ```
 7. Implement the ```StartHubConnection``` method
-   ```csharp
+   
+```csharp
    private async Task StartHubConnection()
    {
       _hubConnection = new HubConnectionBuilder()
@@ -222,17 +249,20 @@ Now we have to add the SignalR client to connect with the SignalR worker hub, le
     }
    ```
 8. Implement the ```IAsyncDispose``` interface
-   ```csharp
+   
+```csharp
    @implements IAsyncDisposable
    ```
 9. Implement missing ```DisposeAsync``` method
-   ```csharp
+   
+```csharp
    public async ValueTask DisposeAsync()
    {
       if(_hub.connection is not null) await _hubConnection.DisposeAsync;
    }
    ```
 11. Change app ```http url``` to avoid conflicts with the worker service, in ```Properties``` folder in ```launchSettings.josn``` file change the port from ```5001``` to ```6001```
+
 ```json
     "UsbDetector.Client": {
       "commandName": "Project",
@@ -250,11 +280,13 @@ Now we have to add the SignalR client to connect with the SignalR worker hub, le
 ### Enable CORS
 Go to ```Program``` class in worker project to add CORS support
 1. In ```ConfigureServices``` add the following
-   ```csharp
+   
+```csharp
    services.AddCors();
    ```
 2. in ```ConfigureWebHostDefaults``` add at the start
-   ```csharp
+   
+```csharp
    app.UseCors(policy => {
       policy.AllowAnyHeader();      
       policy.AllowAnyMethod();      
@@ -272,11 +304,13 @@ Go to ```Program``` class in worker project to add CORS support
 ### React to Worker Push
 Now we have to add the piece of code that manages when worker push that the USB stick is inserted.
 1. prepare a variable where store serial number
-   ```csharp
+   
+```csharp
    private string? _serialNumber;
    ```
 2. In ```StartHubConnection``` in ```Index.razor``` page, we added ```_hubConnection.On``` extension method, change the method with the following code:
-   ```csharp
+   
+```csharp
    private async Task TryOpenSignalRConnection()
    {
       _hubConnection = new HubConnectionBuilder()
@@ -296,7 +330,8 @@ Now we have to add the piece of code that manages when worker push that the USB 
    }
    ```
 3. Update ```view``` to show pushed values
-   ```html
+   
+```html
    <PageTitle>USB-Detector</PageTitle>
    
    <h1>USB Detector</h1>
@@ -322,7 +357,8 @@ Now we have to add the piece of code that manages when worker push that the USB 
 ### Push WASM Client
 Now we need to add the code to push the client in worker projects
 1. Inject ```IHubContext<T1, T2>``` inside ```UsbDetector``` class
-   ```csharp
+   
+```csharp
    private readonly IHubConnection<UsbHub, IUsbHub> _usbHub;
    
    public UsbDetector(IHubConnection<UsbHub, IUsbHub> usbHub)
@@ -331,14 +367,16 @@ Now we need to add the code to push the client in worker projects
    }
    ```
 2. Refactor interface ```IUsbDetector```
-   ```csharp
+   
+```csharp
    public interface IUsbDetector
    {
       Task OnInserted(object sender, EventArrivedEventArgs e);
    }
    ```
 3. refactor ```OnInserted``` method in ```UsbDetector``` class
-   ```csharp
+   
+```csharp
    public async Task OnInserted(object sender, EventArrivedEventArgs e)
    {
       using var searcher = new ManagementObjectSearcher(SearchQuery);
@@ -359,6 +397,7 @@ To prevent this behaviour we could add a retry policy, let's follow these last s
    ```dotnet add package Polly --version 7.2.2```
 2. Rename ```StartHubConnection``` method into ```TryOpenSignalRConnection```
 3. Recreate ```StartHubConnection``` method and add the following code
+
 ```csharp
    private async Task StartHubConnection()
    {
