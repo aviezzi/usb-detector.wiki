@@ -17,7 +17,7 @@ If the worker is running, then the client will connect to worker's SignalR hub a
 ### Worker
 Its purpose is spy windows management system by regularly making WQL (SQL like) queries. When the USB stick is plugged or unplugged it will push to the client through SignalR Hub (on ```http://localhost:5000```).
 
-### LifeTime
+### Life Cycle
 The application flow consists in the following steps:
 1. User navigate by browser to ```https://host.my```
 2. The web page try to connect to local SignalR hub but it is not preset
