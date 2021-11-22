@@ -1,5 +1,3 @@
-
-## Bootstrap
 This project don't have a specific starting order, the worst scenario is when client stars first, let us to analyse this case.
 
 ### Start Client
