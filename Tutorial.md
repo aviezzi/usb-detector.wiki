@@ -13,11 +13,11 @@ To create the project using terminal commands, execute these instructions step b
 
 ### Add Usb Watchers to Worker
 To make worker abel to recognize when an USB is present add the following code:
-1. remove inherit BackgroundService class from Worker class
-2. remove virtual method ```ExecuteAsync```
-3. implement ```IHostedService``` interface
-4. implement missing interface members ```StartAsync``` and ```StopAsync```, for the moment they can throw ```NotImplementedException```
-5. add watcher that fire when ```InsertQuery``` is satisfied
+1. Remove inherit BackgroundService class from Worker class
+2. Remove virtual method ```ExecuteAsync```
+3. Implement ```IHostedService``` interface
+4. Implement missing interface members ```StartAsync``` and ```StopAsync```, for the moment they can throw ```NotImplementedException```
+5. Add watcher that fire when ```InsertQuery``` is satisfied
 
    ``` csharp
    private const string InsertQuery = @"SELECT * FROM __InstanceCreationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_USBHub'";
@@ -62,26 +62,26 @@ To run worker using terminal, go inside the worker's project folder and type ```
 
 ### Add USB Detector
 Now we are going to add the class that manage what happen when an USB is plugged
-1. create a folder with name ```Abstract```
-2. inside the folder add ```IUsbDetector``` interface
+1. Create a folder with name ```Abstract```
+2. Inside the folder add ```IUsbDetector``` interface
 
    ```csharp
    public interface IUsbDetector
    {
        Task OnInserted(object sender, EventArrivedEventArgs e);
    }```
-3. create a folder named ```Detectors```
-4. inside the ```Detectors``` folder add a new class named ```UsbDetector``` and that implements ```IUsbDetector```
+3. Create a folder named ```Detectors```
+4. Inside the ```Detectors``` folder add a new class named ```UsbDetector``` and that implements ```IUsbDetector```
    
    ```csharp
    public class UsbDetector : IUsbDetector
    ```
-5. add a ```private``` ```const``` searcher WQL query
+5. Add a ```private``` ```const``` searcher WQL query
    
    ```csharp
    private const string SearchQuery = @"SELECT * FROM Win32_DiskDrive WHERE InterfaceType='USB'"; 
    ```
-6. add the following code in ```OnInserted``` method
+6. Add the following code in ```OnInserted``` method
   
    ```csharp
    public async Task OnInserted(object sender, EventArrivedEventArgs e)
@@ -126,7 +126,8 @@ Updating the ```worker``` class to use above service.
     ```csharp
    _insertWatcher.EventArrived += (sender, args) => Console.WriteLine("UsbInserted");
    ```
-   to
+
+   to:
 
    ```csharp
    _insertWatcher.EventArrived += (sender, args) =>
@@ -155,7 +156,7 @@ Now we need to add a ```SignalR``` hub were the client can connect to the worker
        Task Connect(string serialNumber);
    }
    ```
-3. create a folder called ```Hubs``` and inside it create a new class called ```UsbHub```, this class has to inherits from the SignalR abstract class 
+3. Create a folder called ```Hubs``` and inside it create a new class called ```UsbHub```, this class has to inherits from the SignalR abstract class 
 ```Hub<T>```
    
    ```csharp
@@ -163,13 +164,13 @@ Now we need to add a ```SignalR``` hub were the client can connect to the worker
    {
    }
    ```
-4. now we have to expose our hub endpoint, but first to proceed we have to change projects ```sdk```, to do this, edit ```project``` worker file and change the following line
+4. Now we have to expose our hub endpoint, but first to proceed we have to change projects ```sdk```, to do this, edit ```project``` worker file and change the following line
   
    ```csharp
    <Project Sdk="Microsoft.NET.Sdk.Worker">
    ```
 
-   with
+   with:
 
    ```csharp
    <Project Sdk="Microsoft.NET.Sdk.Web">
@@ -230,7 +231,7 @@ Now we have to add the SignalR client to connect with the SignalR worker hub, le
    
       ...
    ```
-6. add the following property:
+6. Add the following property:
    
    ```csharp
    private bool Connected => _hubConnection?.State == HubConnectionState.Connected;
@@ -292,7 +293,7 @@ Go to ```Program``` class in worker project to add CORS support
    ```csharp
    services.AddCors();
    ```
-2. in ```ConfigureWebHostDefaults``` add at the start
+2. In ```ConfigureWebHostDefaults``` add at the start
    
    ```csharp
    app.UseCors(policy => {
@@ -311,7 +312,7 @@ Go to ```Program``` class in worker project to add CORS support
 
 ### React to Worker Push
 Now we have to add the piece of code that manages when worker push that the USB stick is inserted.
-1. prepare a variable where store serial number
+1. Prepare a variable where store serial number
    
    ```csharp
    private string? _serialNumber;
@@ -382,7 +383,7 @@ Now we need to add the code to push the client in worker projects
       Task OnInserted(object sender, EventArrivedEventArgs e);
    }
    ```
-3. refactor ```OnInserted``` method in ```UsbDetector``` class
+3. Refactor ```OnInserted``` method in ```UsbDetector``` class
    
    ```csharp
    public async Task OnInserted(object sender, EventArrivedEventArgs e)
