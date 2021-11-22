@@ -7,7 +7,7 @@ This solution aims to make WASM Blazor client responsive when an USB stick is pl
 The solution consist of two projects a ```Worker Project``` a WindowsService installed on local PC and a ```Client Project``` a WASM Blazor client that runs on local PC browser.
 
 ### Client
-When an user navigates to ```( http://localhost:6001)``` the client attempt to connect to the SignalR worker hub.
+When an user navigates to ```http://localhost:6001``` the client attempt to connect to the SignalR worker hub.
 If the worker is not running yet then the client will retry the connection every 5 seconds and the homepage will display the hub connection status as disconnected.
 If the worker is running, then the client will connect to worker's SignalR hub and update home page status as connected and will wait for pushes from the worker.
 
