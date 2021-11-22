@@ -66,7 +66,7 @@ Now we are going to add the class that manage what happen when an USB is plugged
    public interface IUsbDetector
    {
        Task OnInserted(object sender, EventArrivedEventArgs e);
-   }
+   }```
 3. create a folder named ```Detectors```
 4. inside the ```Detectors``` folder add a new class named ```UsbDetector``` and that implements ```IUsbDetector```
    
