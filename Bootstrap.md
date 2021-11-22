@@ -15,20 +15,3 @@ When client and worker are running normally.
 
 Wait until an USB is plugged in, when this happens the home page is refreshed, the USB status is update to ```PLUGGED``` and the USB ```serialnumber``` is shown.  
 When the USB stick is unplugged the USB status is then updated to ```UNPLUGGED```. 
-
-## Pratical Example 
-
-### Run client
-This step start client, refer to [Start Client](#start-client) section.
-
-![Client start](https://github.com/aviezzi/usb-detector/blob/documentation/img/client.gif)
-
-### Run worker
-This step start worker, refer to [Start Worker](#start-worker) section.
-
-![Worker start](https://github.com/aviezzi/usb-detector/blob/documentation/img/server.gif)
-
-### Browser State
-This step show how browser react when usb stick is plugging/unplugging, refer to [USB Plug/Unplug](#usb-plugunplug) section.
-
-![Browser state](https://github.com/aviezzi/usb-detector/blob/documentation/img/usb.gif)
