@@ -219,7 +219,9 @@ Now we have to add the SignalR client to connect with the SignalR worker hub, le
    @code 
    {
       @inject NavigationManager _navigationManager
+
       ...
+   }
    ```
 5. Create a nullable directive variable called ```_hubConnection``` of type ```HubConnection```
    
@@ -229,6 +231,7 @@ Now we have to add the SignalR client to connect with the SignalR worker hub, le
       private HubConnection? _hubConnection;
    
       ...
+   }
    ```
 6. Add the following property
    
@@ -299,7 +302,7 @@ Go to ```Program``` class in worker project to add CORS support
       policy.AllowAnyHeader();      
       policy.AllowAnyMethod();      
       policy.AllowAnyOrigin();
-   })
+   });
    ```
 3. Run the following commands on ```Terminal``` from solution folder
    - ```cd src\UsbDetector.Worker```
