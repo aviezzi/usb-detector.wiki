@@ -419,5 +419,5 @@ To prevent this behaviour we could add a retry policy, let's follow these last s
          await TryOpenSignalRConnection();
       });
    }
-```
+   ```
 4. Now we can run the app in any order. Try it by yourself!!. 
