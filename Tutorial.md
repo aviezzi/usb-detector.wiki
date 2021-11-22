@@ -420,4 +420,5 @@ To prevent this behaviour we could add a retry policy, let's follow these last s
       });
    }
    ```
-4. Now we can run the app in any order. Try it by yourself!!. For more information about application boostrap see [wiki](https://github.com/aviezzi/usb-detector/wiki/Bootstrap) section.
+4. Now we can run the app in any order. Try it by yourself!!. 
+   For more information about application boostrap see dedicated [wiki](https://github.com/aviezzi/usb-detector/wiki/Bootstrap) section.
