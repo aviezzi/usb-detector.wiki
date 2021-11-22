@@ -71,7 +71,7 @@ Now we are going to add the class that manage what happen when an USB is plugged
 4. inside the ```Detectors``` folder add a new class named ```UsbDetector``` and that implements ```IUsbDetector```
    
 ```csharp
-   public class UsbDetector : IUsbDetector
+   public class UsbDetector : IUsbDetector```
 5. add a ```private``` ```const``` searcher WQL query
    
 ```csharp
