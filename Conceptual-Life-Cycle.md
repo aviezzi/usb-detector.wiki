@@ -1,5 +1,3 @@
-## Conceptual Life Cycle
-
 1. User navigate by browser to ```https://host.my```
 2. The web page try to connect to local SignalR hub but it is not preset
 3. The web page show the status of hub connection to ```DISCONNECTED``` and the usb status to ```UNPLUGGED```
