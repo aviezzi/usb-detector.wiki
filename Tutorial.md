@@ -77,6 +77,7 @@ Now we are going to add the class that manage what happen when an USB is plugged
    
 ```csharp
    private const string SearchQuery = @"SELECT * FROM Win32_DiskDrive WHERE InterfaceType='USB'";
+```
 6. add the following code in ```OnInserted``` method
   
  ```csharp
@@ -91,6 +92,7 @@ Now we are going to add the class that manage what happen when an USB is plugged
            Console.WriteLine($"{serialNumber} USB inserted");
        }
    }
+```
 7. Now we have to register the above service in Dependency Injection (DI), go to the Program class and add the following line under 
 
 ```ConfigureServices``` extension method
