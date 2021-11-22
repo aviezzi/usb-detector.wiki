@@ -146,9 +146,7 @@ Updating the ```worker``` class to use above service.
     
 ### Add SignalR Hub
 Now we need to add a ```SignalR``` hub were the client can connect to the worker. To do this follow the next steps:
-1. Install package:
-   
-   ```dotnet add package Microsoft.AspNetCore.SignalR --version 1.1.0```
+1. ```dotnet add package Microsoft.AspNetCore.SignalR --version 1.1.0```
 
 2. Add new interface called ```IUsbHub``` inside ```Abstract``` folder
    
@@ -200,8 +198,7 @@ The next step is to create a new Blazor WASM project. To do this, open a termina
 
 ### Add SignalR Client
 Now we have to add the SignalR client to connect with the SignalR worker hub, let's start:
-1. Install package
-   ```dotnet add package Microsoft.AspNetCore.SignalR.Client --version 6.0.0```
+1. ```dotnet add package Microsoft.AspNetCore.SignalR.Client --version 6.0.0```
 2. Add ```@using Microsoft.AspNetCore.SignalR.Client``` in ```_import.razor``` file 
 3. Add ```@Code``` directive in ```Index.razor``` page and override ```OnInitializedAsync``` method
    
@@ -403,8 +400,7 @@ Now we need to add the code to push the client in worker projects
 4. Now we can run the application but first we have to make an observation, if the worker is not running when client start it will throw an ```exception``` and break. To prevent this behaviour we could add a retry policy, let's follow these last steps before run it
 
 ### Add Retry Policy
-1. Install package:
-   ```dotnet add package Polly --version 7.2.2```
+1. ```dotnet add package Polly --version 7.2.2```
 2. Rename ```StartHubConnection``` method into ```TryOpenSignalRConnection```
 3. Recreate ```StartHubConnection``` method and add the following code
 
