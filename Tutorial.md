@@ -1,5 +1,3 @@
-
-## Tutorial
 To reproduce this demo please follow the following instructions:
 
 ### Create New Worker Project
