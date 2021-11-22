@@ -55,7 +55,7 @@ To make worker abel to recognize when an USB is present add the following code:
    ```
    
    ```csharp
-    public void Dispose() => _insertWatcher.Dispose();
+   public void Dispose() => _insertWatcher.Dispose();
    ```
 9. Now if we run the worker and try to plug and unplug an USB stick from the PC we should see ```UsbInserted``` message in the console.
 
