@@ -1,13 +1,13 @@
 This demo project shows how to recognize when an USB stick is plugged into a PC. For this purpose it use both a windows service and a WASM Blazor client.
 
-
 ## Blue-Print
 This solution aims to make WASM Blazor client responsive when an USB stick is plugged into a PC.
 
+## Wiki
+If you are interesting in having more details look at the application visit our [wiki](https://github.com/aviezzi/usb-detector/wiki).
+
 ## Big Picture
-The solution consist of two projects:
-1. Worker Project: a WindowsService installed on local PC.
-2. Client Project: a WASM Blazor client that runs on local PC browser.
+The solution consist of two projects a ```Worker Project``` a WindowsService installed on local PC and a ```Client Project``` a WASM Blazor client that runs on local PC browser.
 
 ### Client
 When an user navigates to ```( http://localhost:6001)``` the client attempt to connect to the SignalR worker hub.
