@@ -423,5 +423,5 @@ Now we need to add the code to push the client in worker projects
    ```
 4. Now we can run the app in any order. For more information about application boostrap see [Bootstrap](https://github.com/aviezzi/usb-detector/wiki/Bootstrap) wiki section.
 
-   **Try it by yourself!!**
+**Try it by yourself!!**
 
