@@ -137,7 +137,7 @@ Updating the ```worker``` class to use above service.
        using var scope = provider.CreateScope();
        var eventsService = scope
            .ServiceProvider
-           GetRequiredService<IUsbDetector>();
+           .GetRequiredService<IUsbDetector>();
 
        eventsService.OnInserted(sender, args);
    };
